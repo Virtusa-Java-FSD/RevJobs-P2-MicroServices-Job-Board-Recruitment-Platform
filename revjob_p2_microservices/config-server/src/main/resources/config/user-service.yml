@@ -1,0 +1,60 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/revjobs_users?createDatabaseIfNotExist=true
+    username: root
+    password: ROOT
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: sravanir826@gmail.com
+    password: vuasbprhzbqycotm
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: false
+    fetch-registry: false
+    enabled: false
+
+jwt:
+  secret: revjobs2024secretkeyforsecuritypurposesandtokengeneration
+  expiration: 86400000
+
+oauth2:
+  google:
+    client-id: your-google-client-id
+    client-secret: your-google-client-secret
+  github:
+    client-id: your-github-client-id
+    client-secret: your-github-client-secret
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+  tracing:
+    sampling:
+      probability: 1.0
+
